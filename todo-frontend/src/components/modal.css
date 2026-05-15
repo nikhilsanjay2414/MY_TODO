@@ -1,0 +1,62 @@
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.2);
+  display: flex;
+  justify-content: center; 
+  z-index: 999;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  /* min-width: 300px; */
+  width: max-content;
+  height: max-content;
+  margin-top: 20px;
+  overflow-y: visible;
+  border: 1px solid #000;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  position: relative;
+
+  transition: all 0.3s ease-in;
+}
+/* .modal-backdrop:hover .modal-content{
+  transform: translateY(0);
+  opacity: 1;
+
+} */
+.open{
+   animation: bounceIn 0.4s ease-out;
+}
+.close{
+   animation: close 0.3s ease-out;
+
+
+}
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-20vw);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes close {
+    0%{transform: scale(1);}
+    50%{transform: scale(1.1);}
+    100%{transform: scale(0);display: none;}
+    
+}
+.modal-close {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  font-size: 1.4rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+}

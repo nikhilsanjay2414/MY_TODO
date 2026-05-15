@@ -1,0 +1,585 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Roboto:ital,wght@1,300&family=Sour+Gummy:ital,wght@0,100..900;1,100..900&display=swap');
+*{
+    box-sizing: border-box;
+    margin: 0;
+    font-family: "Sour Gummy";
+    overflow-x: hidden;
+    
+    transition: all 0.2s ease;
+
+    
+}
+
+body{
+    color:#4A4949;
+    margin: 0;
+    background:#f7f7f7;
+}
+button{
+    border: none;
+    outline: none;
+    background: none;
+    cursor: pointer;
+    font-size: large;
+}
+button:focus{
+    animation: 'clickmation 0.2s linear';
+}
+input:focus{
+    outline: none;
+}
+input {
+    border: none;
+    outline:none;
+    
+} input{
+    font-size: large;
+}
+input{
+    border-bottom: 1.5px solid #4A4949;
+    margin: 20px;
+}
+.container{
+    margin-top: 5vh;
+
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    min-height: 100vh;
+    overflow-y: visible;
+    align-items: center;
+}
+.box{
+  
+    width: 100%;
+    align-items: center;
+    background-color: #fff;
+    border: 2px solid #000;
+    border-radius: 20px;
+    padding: 30px;
+
+}
+.flex{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+}
+.flex-vert{
+    flex-direction: column;
+}
+
+/* navigation bar */
+nav{
+    position: fixed;
+    z-index: 20;
+    width: 100%;
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    padding: 1vh;
+    border-bottom-right-radius: 20px;
+    border-bottom-left-radius: 20px;
+    border:2px solid ;
+    margin-bottom: 30px;
+}
+nav a {
+  all: unset; /* resets all styles */
+  color: inherit; /* inherit parent text color */
+  text-decoration: none; /* remove underline */
+  cursor: pointer; /* optional: remove pointer cursor */
+}
+.dropdown{
+   opacity: 0;
+    position: fixed;
+    width: fit-content;
+    padding: 2vw;
+    padding-top: 0.5vw;
+    padding-bottom: 0.5vw;
+    border-radius: 10px;
+    right: 3vw;
+    border-top-right-radius: 0;
+    top: 6vh;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 2px solid #000;
+    transform-origin: top right;
+}
+.dropdown2{
+    position: absolute;
+    color: #4A4949;
+    top: 12vh;
+    z-index: 100;
+    
+}
+.dropdown li{
+    display: flex;
+    align-items: center;
+}
+.logo{
+    display: flex;
+    align-items: center;
+}
+
+.logo h2{
+    margin-left: 5px;
+}
+
+
+
+
+/* Dashboard */
+
+.dashboard-container{
+    margin-top: 11vh;
+    display: grid;
+    justify-items: center;
+    grid-template-columns: 2fr 5fr;
+    gap: 5vw;
+ 
+
+    width: 100vw;
+}
+.SideMenu{
+    width: 100%;
+    min-height: 150vh;
+    position: relative;
+    overflow: visible;
+
+    left: 0;
+}
+.SideMenu-wrapper{
+    position: absolute;
+    max-width: 80%;
+    border: 2px solid #000;
+    border-radius: 0 20px 20px 0;
+    background: #fff;
+    overflow: visible;
+    
+}
+.YourLists{
+    margin-top: 20px;
+    margin-bottom: 20px;
+    min-width: 20vw;
+    overflow: visible;
+   
+    padding: 30px;
+    padding-top: 20px;
+    padding-right: 0;
+}
+.YourLists li{
+    cursor: pointer;
+    margin: 10px;
+}
+.YourLists input:not(:focus){
+    display: none;
+
+}
+
+.Filters,.YourLabels {
+
+    background: #fff;
+    min-width: 20vw;
+    padding: 30px;
+    padding-top: 20px;
+    border-radius: 0 20px 20px 0;
+}
+
+.MainSection{
+    margin-right: 4vw;
+}
+.MainSection h2{
+    margin-bottom: 10px;
+}
+.searchandSort{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+
+}
+.sort{
+     display: flex;
+    align-items: center;
+}
+.sort *{
+    margin:3px;
+    padding: 2px;
+
+   
+    
+}
+.sortselectbtn{
+    position: relative;
+    margin-inline: 5px;
+}
+.sortselectbutton *{
+    position:absolute;
+  
+}
+
+.sortselectbutton *{
+    padding:0;
+    margin:0;
+}
+.YourLists li{
+    display: flex;
+    justify-content: space-between;
+}
+.YourLists li span{
+    margin-right: 10px;
+}
+
+.search button{
+    border: none;
+    background: #fff;
+}
+.sortandlabels{
+    display: flex;
+    align-items: center;
+}
+
+.labels{
+font-family: 'Roboto';
+display: flex;
+flex-wrap: wrap;
+padding: 5px;
+font-size: small;
+
+}
+.labels li{
+    padding: 5px;
+    margin: 4px;
+    background: #F4F4F4;
+    border-radius: 10px;
+}
+.labels .label-selected{
+    /* background:#81ED84; */
+    border:2px solid #4A4949;
+
+}
+.add-label-pill {
+  padding: 4px 10px;
+  margin: 5px;
+  border: 2px dashed #aaa;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-style: italic;
+  align-content: center;
+  color: #666;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.add-label-pill:hover {
+  background-color: #f0f0f0;
+  border-radius: 12px;
+  color: #222;
+}
+.removeLabel{
+    all:unset;
+    margin-left: 5px;
+
+    cursor: pointer;
+    visibility: visible;
+  
+}
+.label-pill{
+    cursor: pointer;
+       display: inline-flex;
+       text-align: center;
+  align-items: center;
+  padding: 0 5px;
+}
+
+
+
+.todos{
+    padding: 0;
+}
+.todo{
+    width: 100%;
+    border:2px solid #000000;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+    padding: 0;
+    margin-block: 30px;
+    position: relative;
+    min-height: 20vh;
+    color: #000000 ;
+
+    
+}
+
+.progressContainer{
+    width: 100%;
+    height:3vh;
+    border-bottom: 2px solid #000;
+}
+.progressBar{
+    width: 70%;
+    height: 100%;
+    background: #B0F2B6;
+    transition: all 0.3s ease;
+}
+.tasksContainer{
+    margin: 20px;
+}
+.subTasks label{
+    display: flex;
+    align-items: center;
+}
+.checkBoxMain , .checkBoxSub{
+    width: 20px;
+    height: 20px;
+    
+    margin-right: 10px;
+    border: 1px solid #000000;
+    border-radius: 5px;
+    background: #F4F4F4;
+
+}
+.check{
+    background: #81ED84;
+}
+.checkBoxSub{
+    width: 15px;
+    height: 15px;
+}
+
+.subTasks{
+    margin-top: 10px;
+    margin-bottom: 20px;
+    list-style: none;
+}
+.mainTaskLabel{
+    font-size: larger;
+}
+.subTasks li{
+    margin-top: 5px;
+}
+
+.tasksContainerTop{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.tasksContainerTopLeft{
+    display: flex;
+     justify-content: start;
+    align-items: center;
+}
+.addTasklabel{
+    opacity: 75%;
+    padding-left: 20px;
+   
+}
+.dueDateLabel{
+    display: inline;
+     position: absolute;
+    right: 0;
+    bottom: 0;
+    padding: 10px;
+    background: #81ED84;
+    border-top-left-radius: 20px;
+    border-top: 2px solid #000;
+    border-left: 2px solid #000;
+}
+
+/* signup and login forms */
+.form{
+   
+    width: 30vw;
+}
+.box form{
+    display: flex;
+    flex-direction: column;
+}
+.box h2{
+    margin-top:20px;
+    margin-bottom:20px;
+}
+
+.box form{
+    width: 80%;
+}
+
+.select-gender{
+    display: flex;
+    justify-content: start;
+}
+.select-gender label{
+    margin:10px;
+}
+.select-gender input{
+    margin-right: 5px;
+}
+
+.form button{
+    height: 10vh;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    border: 2px solid #000;
+
+    background: #81ED84;
+    border-radius:15px;
+    cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+button:active {
+  outline: none;
+  transform: scale(0.95); 
+}
+input{
+    color:#4A4949;
+}
+
+.signup input[type="date"] {
+    margin-top: 4px;
+  padding: 4px;
+}
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes profileExpand {
+    0%{opacity:1;transform: scale(0);}
+    70%{opacity:1;transform: scale(1.1);}
+    100%{opacity:1;transform: scale(1);}
+    
+}
+
+@keyframes profileclose {
+    0%{transform: scale(1);}
+    70%{transform: scale(1.1);}
+    100%{opacity:0;transform: scale(0);display: none;}
+    
+}
+@keyframes clickmation{
+    0%{transform: scale(0);}
+    70%{transform: scale(1.1);}
+    100%{transform: scale(1);}
+}
+
+.activeList{
+    background: #81ED84;
+    padding: 10px 15px;
+    width: 100%;
+border: 1px solid #222;
+border-right: none;
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+}
+.Filters ul{
+    padding: 0;
+    margin-top: 10px;
+}
+.Filters ul input{
+    all:unset;
+    display: block;
+    font-size: 1rem;
+    gap: 2px;
+    border: 1px solid #222;
+    border-radius: 5px;
+    padding: 5px;
+
+}
+ul{
+    padding-inline-start: 30px;
+}
+
+/* dashboard again */
+
+.add-new-task {
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+  width: 100%;
+  padding: 0.6rem 1rem;
+  border: 2px dashed #bbb;
+  border-radius: 12px;
+  font-style: italic;
+  color: #555;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.add-new-task:hover {
+  background-color: #f5f5f5;
+  color: #222;
+}
+.color-selected{
+    border:2px solid #222;
+}
+.color-picker{
+    display: flex;
+    align-items: center;
+}
+.color-button{
+    width:20px;
+    height:20px;
+    border-radius:50%;
+    margin:5px;
+    transition: transform 0.2s ease;
+}
+.color-button:hover{
+    transform: scale(1.2) !important;
+    cursor: pointer ;
+ 
+}
+
+
+.addTodoDiv{
+    display:flex;
+    justify-content:start;
+    gap:5px;
+}
+.datetime-wrapper {
+  display: flex;
+  gap: 12px;
+  border-radius: 12px;
+  padding: 2px;
+}
+
+
+
+.datetime-input {
+  padding: 5px 8px;
+  font-size: 16px;
+  margin:0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.2s ease;
+  background-color: white;
+}
+
+.datetime-input:hover {
+  border-color: #999;
+}
+input{
+    border-color: #ccc !important;
+}
+input:hover, input:focus{
+    border-color: #222 !important;
+}
+
+.add-form-div{
+    gap: 10px;
+}
+select{
+    font-size: medium;
+    padding: 5px;
+    border-radius: 5px;
+    border-color: #ccc;
+    color: #4A4949;
+}
+.hover:hover{
+    border-color: #222;
+}
+Option:nth-child:hover{
+    background: #81ED84;
+}

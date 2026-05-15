@@ -1,0 +1,13 @@
+const express=require('express')
+const router = express.Router()
+const protect=require("../middlewares/authMiddleware")
+const {createList,addTodotoList,changeListName,deleteList,getListById,getListByName,getAllLists}=require('../controllers/ListController')
+router.use(protect)
+router.post('/',createList)
+router.get('/',getAllLists)
+router.get('/:id',getListById)
+router.get('/search/name/:name',getListByName)
+router.put('/todo',addTodotoList)
+router.put('/:id/name',changeListName)
+router.delete('/:id',deleteList)
+module.exports = router
